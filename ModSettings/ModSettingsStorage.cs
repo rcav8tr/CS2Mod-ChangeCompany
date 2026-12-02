@@ -64,7 +64,7 @@ namespace ChangeCompany
         [SettingsUISection(TabStorage, "")]
         public bool StorageOverridesEnabled
         {
-            get { return _storageOverridesEnabled; }
+            get => _storageOverridesEnabled;
             set
             {
                 _storageOverridesEnabled = value;
@@ -78,6 +78,8 @@ namespace ChangeCompany
                 {
                     RestoreStorageDefaultsIfLoaded();
                 }
+
+                Save();
             }
         }
 
@@ -88,8 +90,8 @@ namespace ChangeCompany
         [SettingsUIDisableByCondition(typeof(ModSettings), nameof(StorageOverridesEnabled), true)]
         public int StorageCommercial
         {
-            get { return _storageCommercial; }
-            set { _storageCommercial = value; OverrideStorageIfLoaded(); }
+            get => _storageCommercial;
+            set { _storageCommercial = value; OverrideStorageIfLoaded(); Save(); }
         }
 
         // Storage for extractor.
@@ -99,8 +101,8 @@ namespace ChangeCompany
         [SettingsUIDisableByCondition(typeof(ModSettings), nameof(StorageOverridesEnabled), true)]
         public int StorageExtractor
         {
-            get { return _storageExtractor; }
-            set { _storageExtractor = value; OverrideStorageIfLoaded(); }
+            get => _storageExtractor;
+            set { _storageExtractor = value; OverrideStorageIfLoaded(); Save(); }
         }
 
         // Storage for industrial.
@@ -110,8 +112,8 @@ namespace ChangeCompany
         [SettingsUIDisableByCondition(typeof(ModSettings), nameof(StorageOverridesEnabled), true)]
         public int StorageIndustrial
         {
-            get { return _storageIndustrial; }
-            set { _storageIndustrial = value; OverrideStorageIfLoaded(); }
+            get => _storageIndustrial;
+            set { _storageIndustrial = value; OverrideStorageIfLoaded(); Save(); }
         }
 
         // Storage for office.
@@ -121,8 +123,8 @@ namespace ChangeCompany
         [SettingsUIDisableByCondition(typeof(ModSettings), nameof(StorageOverridesEnabled), true)]
         public int StorageOffice
         {
-            get { return _storageOffice; }
-            set { _storageOffice = value; OverrideStorageIfLoaded(); }
+            get => _storageOffice;
+            set { _storageOffice = value; OverrideStorageIfLoaded(); Save(); }
         }
 
         // Storage for warehouse.
@@ -132,8 +134,8 @@ namespace ChangeCompany
         [SettingsUIDisableByCondition(typeof(ModSettings), nameof(StorageOverridesEnabled), true)]
         public int StorageWarehouse
         {
-            get { return _storageWarehouse; }
-            set { _storageWarehouse = value; OverrideStorageIfLoaded(); }
+            get => _storageWarehouse;
+            set { _storageWarehouse = value; OverrideStorageIfLoaded(); Save(); }
         }
 
         // Button to reset storage settings.

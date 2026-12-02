@@ -24,9 +24,6 @@ namespace ChangeCompany
         private const string TabVehicles          = "Vehicles";
         private const string TabAbout             = "About";
 
-        // Whether or not settings are loaded.
-        private bool _loaded = false;
-
         // Systems.
         private readonly ProductionBalanceSystem   _productionBalanceSystem;
         private readonly ProductionBalanceUISystem _productionBalanceUISystem;
@@ -36,6 +33,13 @@ namespace ChangeCompany
         // Sections.
         private readonly LockCompanySection        _lockCompanySection;
         private readonly CompanyWorkplacesSection  _companyWorkplacesSection;
+
+        // Whether or not settings are loaded.
+        private bool _loaded;
+        public void Loaded()
+        {
+            _loaded = true;
+        }
 
         // Constructor.
         public ModSettings(IMod mod) : base(mod)
@@ -70,14 +74,6 @@ namespace ChangeCompany
         }
 
         /// <summary>
-        /// Set loaded flag.
-        /// </summary>
-        public void Loaded()
-        {
-            _loaded = true;
-        }
-
-        /// <summary>
         /// Get whether or not app is in a game.
         /// </summary>
         private bool InGame()
@@ -88,5 +84,25 @@ namespace ChangeCompany
         // Display mod version in settings.
         [SettingsUISection(TabAbout, "")]
         public string ModVersion => ModAssemblyInfo.Version;
+
+        // Normally, settings are saved only when the game exits normally.
+        // If the game crashes, then changed settings are not saved.
+        // To prevent this, every setting has a set accessor that saves all settings when the setting is changed.
+
+        /// <summary>
+        /// Save settings.
+        /// </summary>
+        private void Save()
+        {
+            // Settings must be loaded.
+            // This prevents saving while settings are being initialized.
+            if (_loaded)
+            {
+                // For unknown reasons, calling ApplyAndSave here does not immediately write settings to the file for this mod.
+                // So save settings for the game and all mods.
+                // Unfortunately, this causes a very brief pause in the game.
+                AssetDatabase.global.SaveSettings();
+            }
+        }
     }
 }

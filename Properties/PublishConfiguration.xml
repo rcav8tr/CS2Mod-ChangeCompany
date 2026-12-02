@@ -371,10 +371,10 @@ The following mods were used in the development of this mod:
     <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/change-company.1808488/" />
 
     <!-- Version of the mod.  Copied from assembly Version. -->
-    <ModVersion Value="4.2.2" />
+    <ModVersion Value="4.2.3" />
 
     <!-- Recommended version of the base game to use the mod. -->
-    <GameVersion Value="1.6.2*" />
+    <GameVersion Value="1.7.0*" />
 
     <!-- Dependency for the mod.  Can be set multiple times. -->
     <Dependency Id="" />
@@ -385,14 +385,12 @@ The following mods were used in the development of this mod:
 
     <!-- Change log.  Copied from ChangeLog.md file.  Supports minimal markdown subset. -->
     <ChangeLog>
-- Include resource history statistics when in developer mode.
+- Save settings when changed.
+- Updated for game version 1.6.5.
 </ChangeLog>
 
     <!-- External links.  Can be set multiple times. -->
-    <!-- Supported types are discord, github, youtube, twitch, x, paypal, patreon, buymeacoffee, kofi, crowdin, gitlab, gofundme. -->
+    <!-- Supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky". -->
     <ExternalLink Type="github" Url="https://github.com/rcav8tr/CS2Mod-ChangeCompany" />
     <ExternalLink Type="discord" Url="https://discord.com/channels/1024242828114673724/1219579814055514112/threads/1403370143429562461" />
-
-    <!-- Access Control Level.  Supported values: Public, Private, Unlisted -->
-    <AccessLevel Value="Public" />
 </Publish>

@@ -55,7 +55,7 @@ namespace ChangeCompany
         [SettingsUIHidden]
         public bool VehiclesUseATTOverrides
         {
-            get { return false; }
+            get => false;
             set
             {
                 // If the user previously used AT+T overrides, then disable overrides here.
@@ -72,7 +72,7 @@ namespace ChangeCompany
         [SettingsUISection(TabVehicles, "")]
         public bool VehiclesOverridesEnabled
         {
-            get { return _vehiclesOverridesEnabled; }
+            get => _vehiclesOverridesEnabled;
             set
             {
                 _vehiclesOverridesEnabled = value;
@@ -86,6 +86,8 @@ namespace ChangeCompany
                 {
                     RestoreVehicleDefaultsIfLoaded();
                 }
+
+                Save();
             }
         }
 
@@ -96,8 +98,8 @@ namespace ChangeCompany
         [SettingsUIDisableByCondition(typeof(ModSettings), nameof(VehiclesOverridesEnabled), true)]
         public int VehiclesCommercial
         {
-            get { return _vehiclesCommercial; }
-            set { _vehiclesCommercial = value; OverrideVehiclesIfLoaded(); }
+            get => _vehiclesCommercial;
+            set { _vehiclesCommercial = value; OverrideVehiclesIfLoaded(); Save(); }
         }
 
         // Vehicles for extractor.
@@ -107,8 +109,8 @@ namespace ChangeCompany
         [SettingsUIDisableByCondition(typeof(ModSettings), nameof(VehiclesOverridesEnabled), true)]
         public int VehiclesExtractor
         {
-            get { return _vehiclesExtractor; }
-            set { _vehiclesExtractor = value; OverrideVehiclesIfLoaded(); }
+            get => _vehiclesExtractor;
+            set { _vehiclesExtractor = value; OverrideVehiclesIfLoaded(); Save(); }
         }
 
         // Vehicles for industrial.
@@ -118,8 +120,8 @@ namespace ChangeCompany
         [SettingsUIDisableByCondition(typeof(ModSettings), nameof(VehiclesOverridesEnabled), true)]
         public int VehiclesIndustrial
         {
-            get { return _vehiclesIndustrial; }
-            set { _vehiclesIndustrial = value; OverrideVehiclesIfLoaded(); }
+            get => _vehiclesIndustrial;
+            set { _vehiclesIndustrial = value; OverrideVehiclesIfLoaded(); Save(); }
         }
 
         // Vehicles for office.
@@ -129,8 +131,8 @@ namespace ChangeCompany
         [SettingsUIDisableByCondition(typeof(ModSettings), nameof(VehiclesOverridesEnabled), true)]
         public int VehiclesOffice
         {
-            get { return _vehiclesOffice; }
-            set { _vehiclesOffice = value; OverrideVehiclesIfLoaded(); }
+            get => _vehiclesOffice;
+            set { _vehiclesOffice = value; OverrideVehiclesIfLoaded(); Save(); }
         }
 
         // Vehicles for warehouse.
@@ -140,8 +142,8 @@ namespace ChangeCompany
         [SettingsUIDisableByCondition(typeof(ModSettings), nameof(VehiclesOverridesEnabled), true)]
         public int VehiclesWarehouse
         {
-            get { return _vehiclesWarehouse; }
-            set { _vehiclesWarehouse = value; OverrideVehiclesIfLoaded(); }
+            get => _vehiclesWarehouse;
+            set { _vehiclesWarehouse = value; OverrideVehiclesIfLoaded(); Save(); }
         }
 
         // Button to reset vehicle settings.

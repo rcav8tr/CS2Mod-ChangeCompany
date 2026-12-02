@@ -404,6 +404,7 @@ namespace ChangeCompany
             public string Zone { get; set; }
             public bool Signature { get; set; }
             public string Name { get; set; }
+            public int DLCID { get; set;}
             public List<Resource> Resources { get; set; }
 
             public PropertyData(EntityManager entityManager, Entity propertyPrefab)
@@ -475,9 +476,6 @@ namespace ChangeCompany
                     Resources = new List<Resource>();
                 }
 
-                // Get signature status.
-                Signature = entityManager.HasComponent<SignatureBuildingData>(propertyPrefab);
-
                 // Get zone as string.
                 Zone = "";
                 if (entityManager.TryGetComponent(propertyPrefab, out SpawnableBuildingData spawnableBuildingData))
@@ -485,8 +483,20 @@ namespace ChangeCompany
                     Zone = prefabSystem.GetPrefabName(spawnableBuildingData.m_ZonePrefab);
                 }
 
+                // Get signature status.
+                Signature = entityManager.HasComponent<SignatureBuildingData>(propertyPrefab);
+
                 // Get prefab name.
                 Name = prefabSystem.GetPrefabName(propertyPrefab);
+
+                // Get required DLC ID.
+                DLCID = -1;
+                if (entityManager.TryGetComponent(propertyPrefab, out ContentPrerequisiteData contentPrerequisiteData) &&
+                    entityManager.TryGetComponent(contentPrerequisiteData.m_ContentPrerequisite, out ContentData contentData) &&
+                    (contentData.m_Flags & ContentFlags.RequireDlc) != 0)
+                {
+                    DLCID = contentData.m_DlcID;
+                }
             }
 
             /// <summary>
@@ -536,15 +546,16 @@ namespace ChangeCompany
             for (int i = 0; i < propertyDatas.Count - 1; i++)
             {
                 PropertyCategory category1 = propertyDatas[i].Category;
-                string zone1 = propertyDatas[i].Zone;
-                bool signature1 = propertyDatas[i].Signature;
-                string name1 = propertyDatas[i].Name;
+                string zone1               = propertyDatas[i].Zone;
+                bool signature1            = propertyDatas[i].Signature;
+                string name1               = propertyDatas[i].Name;
                 for (int j = i + 1; j < propertyDatas.Count; j++)
                 {
                     PropertyCategory category2 = propertyDatas[j].Category;
-                    string zone2 = propertyDatas[j].Zone;
-                    bool signature2 = propertyDatas[j].Signature;
-                    string name2 = propertyDatas[j].Name;
+                    string zone2               = propertyDatas[j].Zone;
+                    bool signature2            = propertyDatas[j].Signature;
+                    string name2               = propertyDatas[j].Name;
+                    int dlcID2                 = propertyDatas[j].DLCID;
                     if (
                         (category1 >  category2) ||
                         (category1 == category2 && zone1.CompareTo(zone2) >  0) ||
@@ -563,7 +574,7 @@ namespace ChangeCompany
 
             // Log headings.
             Mod.log.Info("Property prefabs:");
-            string line = "Category\tZone\tSignature\tPrefab Name\tCount";
+            string line = "Category\tZone\tSignature\tPrefab Name\tDLCID\tCount";
             foreach (Resource resource in CompanyInfos.ResourceOrder)
             {
                 line += "\t" + resource.ToString();
@@ -578,7 +589,8 @@ namespace ChangeCompany
                     propertyData.Category.ToString() +
                     "\t" + propertyData.Zone +
                     "\t" + (propertyData.Signature ? "X" : "") +
-                    "\t" + propertyData.Name;
+                    "\t" + propertyData.Name +
+                    "\t" + (propertyData.DLCID == -1 ? "" : propertyData.DLCID);
 
                 // Include resources, if any.
                 List<Resource> resources = propertyData.Resources;

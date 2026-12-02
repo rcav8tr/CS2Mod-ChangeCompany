@@ -1,1 +1,2 @@
-﻿- Include resource history statistics when in developer mode.
+﻿- Save settings when changed.
+- Updated for game version 1.6.5.

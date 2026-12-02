@@ -38,7 +38,7 @@ namespace ChangeCompany
     /// </summary>
     public partial class MyExtractorCompanySystem : GameSystemBase
     {
-        // This system is a copy of decompiled Game.Simulation.ExtractorCompanySystem as of 1.6.2 except generally:
+        // This system is a copy of decompiled Game.Simulation.ExtractorCompanySystem as of 1.7.0 except generally:
         //      System's logic is run on demand, not periodically in a system phase.
         //      Avoid creating and being subject to all other dependencies.
         //      Do all companies at once, ignoring update frame.
@@ -840,7 +840,7 @@ namespace ChangeCompany
             };
             //base.Dependency = JobChunkExtensions.ScheduleParallel(jobData, m_CompanyGroup, JobUtils.CombineDependencies(dependencies, deps, base.Dependency, deps2));
             base.Dependency = JobChunkExtensions.ScheduleParallel(jobData, m_CompanyGroup, base.Dependency);
-            //m_EndFrameBarrier.AddJobHandleForProducer(base.Dependency);
+			//m_EndFrameBarrier.AddJobHandleForProducer(base.Dependency);
             //m_TaxSystem.AddReader(base.Dependency);
             //m_CityProductionStatisticSystem.AddChainWriter(base.Dependency);
 
