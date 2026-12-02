@@ -1,2 +1,2 @@
 ﻿- Save settings when changed.
-- Updated for game version 1.6.5.
+- Updated for game version 1.7.0.
