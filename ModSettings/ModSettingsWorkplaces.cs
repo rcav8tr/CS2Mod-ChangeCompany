@@ -22,13 +22,8 @@ namespace ChangeCompany
         public string WorkplacesGeneralDescription => Translation.Get(UITranslationKey.SettingWorkplacesGeneralDescription);
 
         // Whether or not to keep a company workplaces overrride after the company is changed.
-        private bool _keepWorkplacesOverrideAfterChange;
         [SettingsUISection(TabWorkplaces, "")]
-        public bool KeepWorkplacesOverrideAfterChange
-        {
-            get => _keepWorkplacesOverrideAfterChange;
-            set { _keepWorkplacesOverrideAfterChange = value; Save(); }
-        }
+        public bool KeepWorkplacesOverrideAfterChange { get; set; }
 
         // Button to remove all company workplace overrides.
         // Hide the button if NOT in a game.
@@ -41,12 +36,6 @@ namespace ChangeCompany
         }
 
         // Company workplaces override value.
-        private int _workplacesOverrideValue;
-        [SettingsUIHidden]
-        public int WorkplacesOverrideValue
-        {
-            get => _workplacesOverrideValue;
-            set { _workplacesOverrideValue = value; Save(); }
-        }
+        [SettingsUIHidden] public int WorkplacesOverrideValue { get; set; }
     }
 }

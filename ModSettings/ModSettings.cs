@@ -84,25 +84,5 @@ namespace ChangeCompany
         // Display mod version in settings.
         [SettingsUISection(TabAbout, "")]
         public string ModVersion => ModAssemblyInfo.Version;
-
-        // Normally, settings are saved only when the game exits normally.
-        // If the game crashes, then changed settings are not saved.
-        // To prevent this, every setting has a set accessor that saves all settings when the setting is changed.
-
-        /// <summary>
-        /// Save settings.
-        /// </summary>
-        private void Save()
-        {
-            // Settings must be loaded.
-            // This prevents saving while settings are being initialized.
-            if (_loaded)
-            {
-                // For unknown reasons, calling ApplyAndSave here does not immediately write settings to the file for this mod.
-                // So save settings for the game and all mods.
-                // Unfortunately, this causes a very brief pause in the game.
-                AssetDatabase.global.SaveSettings();
-            }
-        }
     }
 }

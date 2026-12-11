@@ -1,6 +1,8 @@
 ﻿using Game.Input;
 using Game.Settings;
 using Game.UI;
+using Microsoft.Win32;
+using System.Runtime.CompilerServices;
 
 namespace ChangeCompany
 {
@@ -51,7 +53,7 @@ namespace ChangeCompany
         public bool ProductionBalanceEnabledIndustrial
         {
             get => _productionBalanceEnabledIndustrial;
-            set { _productionBalanceEnabledIndustrial = value; SetProductionBalanceNextCheckIndustrial(); Save(); }
+            set { _productionBalanceEnabledIndustrial = value; SetProductionBalanceNextCheckIndustrial(); }
         }
 
         // Whether or not production balance is enabled, for office.
@@ -60,7 +62,7 @@ namespace ChangeCompany
         public bool ProductionBalanceEnabledOffice
         {
             get => _productionBalanceEnabledOffice;
-            set { _productionBalanceEnabledOffice = value; SetProductionBalanceNextCheckOffice(); Save(); }
+            set { _productionBalanceEnabledOffice = value; SetProductionBalanceNextCheckOffice(); }
         }
 
         // Interval in minutes between production balance checks, for industrial.
@@ -72,7 +74,7 @@ namespace ChangeCompany
         public int ProductionBalanceCheckIntervalIndustrial
         {
             get => _productionBalanceCheckIntervalIndustrial;
-            set { _productionBalanceCheckIntervalIndustrial = value; SetProductionBalanceNextCheckIndustrial(); Save(); }
+            set { _productionBalanceCheckIntervalIndustrial = value; SetProductionBalanceNextCheckIndustrial(); }
         }
 
         // Interval in minutes between production balance checks, for office.
@@ -82,72 +84,42 @@ namespace ChangeCompany
         public int ProductionBalanceCheckIntervalOffice
         {
             get => _productionBalanceCheckIntervalOffice;
-            set { _productionBalanceCheckIntervalOffice = value; SetProductionBalanceNextCheckOffice(); Save(); }
+            set { _productionBalanceCheckIntervalOffice = value; SetProductionBalanceNextCheckOffice(); }
         }
 
         // Minimum number of companies to allow production balance, for industrial.
-        private int _productionBalanceMinimumCompaniesIndustrial;
         [SettingsUISection(TabProductionBalance, "")]
         [SettingsUISlider(min = 20f, max = 100f, step = 1f, scalarMultiplier = 1f, unit = Unit.kInteger)]
-        public int ProductionBalanceMinimumCompaniesIndustrial
-        {
-            get => _productionBalanceMinimumCompaniesIndustrial;
-            set { _productionBalanceMinimumCompaniesIndustrial = value; Save(); }
-        }
+        public int ProductionBalanceMinimumCompaniesIndustrial { get; set;}
 
         // Minimum number of companies to allow production balance, for office.
-        private int _productionBalanceMinimumCompaniesOffice;
         [SettingsUISection(TabProductionBalance, "")]
         [SettingsUISlider(min = 5f, max = 50f, step = 1f, scalarMultiplier = 1f, unit = Unit.kInteger)]
-        public int ProductionBalanceMinimumCompaniesOffice
-        {
-            get => _productionBalanceMinimumCompaniesOffice;
-            set { _productionBalanceMinimumCompaniesOffice = value; Save(); }
-        }
+        public int ProductionBalanceMinimumCompaniesOffice { get; set; }
 
         // Minimum standard deviation percent of surpluses to allow production balance, for industrial.
         private const float MinStdDev = 10f;
         private const float MaxStdDev = 150f;
-        private int _productionBalanceMinimumStandardDeviationIndustrial;
         [SettingsUISection(TabProductionBalance, "")]
         [SettingsUISlider(min = MinStdDev, max = MaxStdDev, step = 1f, scalarMultiplier = 1f, unit = Unit.kPercentage)]
-        public int ProductionBalanceMinimumStandardDeviationIndustrial
-        {
-            get => _productionBalanceMinimumStandardDeviationIndustrial;
-            set {_productionBalanceMinimumStandardDeviationIndustrial = value; Save(); }
-        }
+        public int ProductionBalanceMinimumStandardDeviationIndustrial { get; set; }
 
         // Minimum standard deviation percent of surpluses to allow production balance, for office.
-        private int _productionBalanceMinimumStandardDeviationOffice;
         [SettingsUISection(TabProductionBalance, "")]
         [SettingsUISlider(min = MinStdDev, max = MaxStdDev, step = 1f, scalarMultiplier = 1f, unit = Unit.kPercentage)]
-        public int ProductionBalanceMinimumStandardDeviationOffice
-        {
-            get => _productionBalanceMinimumStandardDeviationOffice;
-            set { _productionBalanceMinimumStandardDeviationOffice = value; Save(); }
-        }
+        public int ProductionBalanceMinimumStandardDeviationOffice { get; set;}
 
         // Maximum production of the company as a percent of the city's production to allow production balance, for industrial.
         private const float MinMaxProd = 20f;
         private const float MaxMaxProd = 100f;
-        private int _productionBalanceMaximumCompanyProductionIndustrial;
         [SettingsUISection(TabProductionBalance, "")]
         [SettingsUISlider(min = MinMaxProd, max = MaxMaxProd, step = 1f, scalarMultiplier = 1f, unit = Unit.kPercentage)]
-        public int ProductionBalanceMaximumCompanyProductionIndustrial
-        {
-            get => _productionBalanceMaximumCompanyProductionIndustrial;
-            set { _productionBalanceMaximumCompanyProductionIndustrial = value; Save(); }
-        }
+        public int ProductionBalanceMaximumCompanyProductionIndustrial { get; set; }
 
         // Maximum production of the company as a percent of the city's production to allow production balance, for office.
-        private int _productionBalanceMaximumCompanyProductionOffice;
         [SettingsUISection(TabProductionBalance, "")]
         [SettingsUISlider(min = MinMaxProd, max = MaxMaxProd, step = 1f, scalarMultiplier = 1f, unit = Unit.kPercentage)]
-        public int ProductionBalanceMaximumCompanyProductionOffice
-        {
-            get => _productionBalanceMaximumCompanyProductionOffice;
-            set { _productionBalanceMaximumCompanyProductionOffice = value; Save(); }
-        }
+        public int ProductionBalanceMaximumCompanyProductionOffice { get; set; }
 
         // Whether or not to hide the activation button.
         private bool _productionBalanceHideActivationButton;
@@ -155,7 +127,7 @@ namespace ChangeCompany
         public bool ProductionBalanceHideActivationButton
         {
             get => _productionBalanceHideActivationButton;
-            set { _productionBalanceHideActivationButton = value; UpdateProductionBalanceUISettingsIfLoaded(); Save(); }
+            set { _productionBalanceHideActivationButton = value; UpdateProductionBalanceUISettingsIfLoaded(); }
         }
 
         // Activation key binding.
@@ -166,33 +138,15 @@ namespace ChangeCompany
         public ProxyBinding ProductionBalanceActivationKey
         {
             get => _productionBalanceActivationKey;
-            set { _productionBalanceActivationKey = value; UpdateProductionBalanceUISettingsIfLoaded(); Save(); }
+            set { _productionBalanceActivationKey = value; UpdateProductionBalanceUISettingsIfLoaded(); }
         }
 
         // Production balance panel visibility.
-        private bool _productionBalancePanelVisible;
-        [SettingsUIHidden]
-        public bool ProductionBalancePanelVisible
-        {
-            get => _productionBalancePanelVisible;
-            set { _productionBalancePanelVisible = value; Save(); }
-        }
+        [SettingsUIHidden] public bool ProductionBalancePanelVisible { get; set; }
 
         // Production balance panel position (in pixels).
-        private int _productionBalancePanelPositionX;
-        private int _productionBalancePanelPositionY;
-        [SettingsUIHidden]
-        public int ProductionBalancePanelPositionX
-        {
-            get => _productionBalancePanelPositionX;
-            set { _productionBalancePanelPositionX = value; Save(); }
-        }
-        [SettingsUIHidden]
-        public int ProductionBalancePanelPositionY
-        {
-            get => _productionBalancePanelPositionY;
-            set { _productionBalancePanelPositionY = value; Save(); }
-        }
+        [SettingsUIHidden] public int ProductionBalancePanelPositionX { get; set; }
+        [SettingsUIHidden] public int ProductionBalancePanelPositionY { get; set; }
 
         // Button to reset production balance settings.
         [SettingsUIButton()]

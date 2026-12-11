@@ -86,8 +86,6 @@ namespace ChangeCompany
                 {
                     RestoreVehicleDefaultsIfLoaded();
                 }
-
-                Save();
             }
         }
 
@@ -99,7 +97,7 @@ namespace ChangeCompany
         public int VehiclesCommercial
         {
             get => _vehiclesCommercial;
-            set { _vehiclesCommercial = value; OverrideVehiclesIfLoaded(); Save(); }
+            set { _vehiclesCommercial = value; OverrideVehiclesIfLoaded(); }
         }
 
         // Vehicles for extractor.
@@ -110,7 +108,7 @@ namespace ChangeCompany
         public int VehiclesExtractor
         {
             get => _vehiclesExtractor;
-            set { _vehiclesExtractor = value; OverrideVehiclesIfLoaded(); Save(); }
+            set { _vehiclesExtractor = value; OverrideVehiclesIfLoaded(); }
         }
 
         // Vehicles for industrial.
@@ -121,7 +119,7 @@ namespace ChangeCompany
         public int VehiclesIndustrial
         {
             get => _vehiclesIndustrial;
-            set { _vehiclesIndustrial = value; OverrideVehiclesIfLoaded(); Save(); }
+            set { _vehiclesIndustrial = value; OverrideVehiclesIfLoaded(); }
         }
 
         // Vehicles for office.
@@ -132,7 +130,7 @@ namespace ChangeCompany
         public int VehiclesOffice
         {
             get => _vehiclesOffice;
-            set { _vehiclesOffice = value; OverrideVehiclesIfLoaded(); Save(); }
+            set { _vehiclesOffice = value; OverrideVehiclesIfLoaded(); }
         }
 
         // Vehicles for warehouse.
@@ -143,7 +141,7 @@ namespace ChangeCompany
         public int VehiclesWarehouse
         {
             get => _vehiclesWarehouse;
-            set { _vehiclesWarehouse = value; OverrideVehiclesIfLoaded(); Save(); }
+            set { _vehiclesWarehouse = value; OverrideVehiclesIfLoaded(); }
         }
 
         // Button to reset vehicle settings.

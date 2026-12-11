@@ -22,9 +22,8 @@ namespace ChangeCompany
         public string LockGeneralDescription => Translation.Get(UITranslationKey.SettingLockGeneralDescription);
 
         // Whether or not to automatically lock a company after the company is changed.
-        private bool _lockAfterChange;
         [SettingsUISection(TabLock, "")]
-        public bool LockAfterChange { get => _lockAfterChange; set { _lockAfterChange = value; Save(); } }
+        public bool LockAfterChange { get; set; }
 
         // Whether or not to lock all companies.
         private bool _lockAllCompanies = false;
@@ -43,8 +42,6 @@ namespace ChangeCompany
                     // Lock or unlock all companies.
                     _lockCompanySection.LockOrUnlockAllCompanies();
                 }
-
-                Save();
             }
         }
 

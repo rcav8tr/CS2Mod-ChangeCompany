@@ -78,8 +78,6 @@ namespace ChangeCompany
                 {
                     RestoreStorageDefaultsIfLoaded();
                 }
-
-                Save();
             }
         }
 
@@ -91,7 +89,7 @@ namespace ChangeCompany
         public int StorageCommercial
         {
             get => _storageCommercial;
-            set { _storageCommercial = value; OverrideStorageIfLoaded(); Save(); }
+            set { _storageCommercial = value; OverrideStorageIfLoaded(); }
         }
 
         // Storage for extractor.
@@ -102,7 +100,7 @@ namespace ChangeCompany
         public int StorageExtractor
         {
             get => _storageExtractor;
-            set { _storageExtractor = value; OverrideStorageIfLoaded(); Save(); }
+            set { _storageExtractor = value; OverrideStorageIfLoaded(); }
         }
 
         // Storage for industrial.
@@ -113,7 +111,7 @@ namespace ChangeCompany
         public int StorageIndustrial
         {
             get => _storageIndustrial;
-            set { _storageIndustrial = value; OverrideStorageIfLoaded(); Save(); }
+            set { _storageIndustrial = value; OverrideStorageIfLoaded(); }
         }
 
         // Storage for office.
@@ -124,7 +122,7 @@ namespace ChangeCompany
         public int StorageOffice
         {
             get => _storageOffice;
-            set { _storageOffice = value; OverrideStorageIfLoaded(); Save(); }
+            set { _storageOffice = value; OverrideStorageIfLoaded(); }
         }
 
         // Storage for warehouse.
@@ -135,7 +133,7 @@ namespace ChangeCompany
         public int StorageWarehouse
         {
             get => _storageWarehouse;
-            set { _storageWarehouse = value; OverrideStorageIfLoaded(); Save(); }
+            set { _storageWarehouse = value; OverrideStorageIfLoaded(); }
         }
 
         // Button to reset storage settings.
