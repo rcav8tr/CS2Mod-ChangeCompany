@@ -1,1 +1,1 @@
-﻿- Update how settings are handled.
+﻿- Fix workplaces override to be compatible with Realistic Workplaces and Households mod.

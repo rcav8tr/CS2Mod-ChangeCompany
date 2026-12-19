@@ -226,7 +226,7 @@ namespace ChangeCompany
             EntityManager.RemoveComponent<WorkplacesOverride>(companyEntity);
 
             // Initialize workplaces same as if company was first assigned to property.
-            // If Realistic Workplaces and Households mod is present, it will overwrite WorkProvider.m_MaxWorkers within 1 frame.
+            // If Realistic Workplaces and Households mod is present, it will overwrite WorkProvider.m_MaxWorkers within 1 simulation tick.
             if (EntityManager.TryGetComponent(companyEntity, out WorkProvider workProvider) &&
                 EntityManager.TryGetComponent(companyEntity, out PrefabRef companyPrefabRef) &&
                 EntityManager.TryGetComponent(companyEntity, out PropertyRenter propertyRenter) &&
@@ -235,14 +235,6 @@ namespace ChangeCompany
                 int initialWorkers = _changeCompanySystem.GetCompanyInitialWorkplaces(propertyRenter.m_Property, propertyPrefabRef.m_Prefab, companyPrefabRef.m_Prefab);
                 workProvider.m_MaxWorkers = initialWorkers;
                 EntityManager.SetComponentData(companyEntity, workProvider);
-            }
-
-            // If got the RealisticWorkplaceData type from RWH mod and the company has the RealisticWorkplaceData component,
-            // remove the RealisticWorkplaceData component from the company so RWH recomputes workplaces.
-            if (_rwhCompanyWorkplacesSystem.RWHRealisticWorkplaceDataType != null &&
-                EntityManager.HasComponent(companyEntity, _rwhCompanyWorkplacesSystem.RWHRealisticWorkplaceDataType))
-            {
-                EntityManager.RemoveComponent(companyEntity, _rwhCompanyWorkplacesSystem.RWHRealisticWorkplaceDataType);
             }
         }
 

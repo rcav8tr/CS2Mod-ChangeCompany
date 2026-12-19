@@ -155,7 +155,7 @@ To override the workplaces for a company:
 ### Company Workplaces - Restrictions
 The **Company Workplaces** feature has the following restrictions:
 - Only companies with workplaces can be overridden (of course).
-  Note that industrial warehouses do not have workplaces.
+  Note that industrial warehouses do not have workplaces unless a mod like **Realistic Workplaces and Households** adds them.
 - The new override value must be from 5 to 9999.
 - Game logic normally adjusts workplaces up or down over time based on factors like: available storage, lot size, and building level.
   A company workplaces override prevents this normal game logic.
@@ -303,7 +303,6 @@ Click the **Reset** button to reset all settings to their defaults.
 This mod is translated into all languages supported by the base game.
 
 Compatibility with other mods:
-- This mod is not compatible with the **Economy Fixes** mod by nucleartux, which is currently broken.
 - This mod is compatible with **Realistic Workplaces and Households** (RWH) mod.
   A workplaces override from this mod will override the company workplaces calculation from the RWH mod, as intended.
   If an override from this mod is removed or this mod is disabled or unsubscribed, the RWH calculation will be restored when the simulation runs.

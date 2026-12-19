@@ -160,7 +160,9 @@ namespace ChangeCompany
                 defaultWorld.GetOrCreateSystemManaged<CommercialWorkplacesSystem>();
                 defaultWorld.GetOrCreateSystemManaged<ExtractorWorkplacesSystem >();
                 defaultWorld.GetOrCreateSystemManaged<IndustrialWorkplacesSystem>();
-                defaultWorld.GetOrCreateSystemManaged<RWHCompanyWorkplacesSystem>();
+                defaultWorld.GetOrCreateSystemManaged<RWHCompanyWorkplacesSystem1>();
+                defaultWorld.GetOrCreateSystemManaged<RWHCompanyWorkplacesSystem2>();
+                defaultWorld.GetOrCreateSystemManaged<RWHCompanyWorkplacesSystem3>();
 
                 // Create and activate this mod's system to remove the workplaces override for companies with no PropertyRenter.
                 // Do in PreSimulation so the overrides are removed before any
