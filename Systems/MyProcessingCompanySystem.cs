@@ -680,9 +680,7 @@ namespace ChangeCompany
         [Preserve]
         protected override void OnUpdate()
         {
-            // System is never activated, so OnUpdate never executes.
-            // But implementation is required.
-            // Logic moved to GetAmounts.
+            // Logic moved to GetAmounts, which calls Update only to refresh base.Dependency.
         }
 
         /// <summary>
@@ -690,6 +688,9 @@ namespace ChangeCompany
         /// </summary>
         public void GetAmounts(out int[] productionAmounts, out int[] consumptionAmounts, out Dictionary<Entity, int> companyProductions)
         {
+            // The game never updates this system, so without this base.Dependency would not include the jobs that write company data.
+            Update();
+
             // Logic copied from OnUpdate.
 
             // Initialize production and consumption amounts.
