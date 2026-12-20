@@ -195,6 +195,7 @@ namespace ChangeCompany
                 // Schedule the job to run in parallel after the RWH system job.
                 JobHandle rwhDependency = (JobHandle)_rwhDependency.GetValue(_rwhSystem);
                 base.Dependency = overrideWorkplacesJob.ScheduleParallel(_companyQuery, JobHandle.CombineDependencies(base.Dependency, rwhDependency));
+                _endFrameBarrier.AddJobHandleForProducer(base.Dependency);
             }
             else
             {
